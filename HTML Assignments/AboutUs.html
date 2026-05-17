@@ -1,0 +1,380 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+    	body {
+            margin: 0;
+            font-family: Arial, sans-serif; /* Or 'Times New Roman' for a more traditional look like the example */
+            background-color: #FAF6E9; /* Light background for the main content area */
+            color: black;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #A0C878;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+
+        }
+
+        .logo {
+
+            display: flex;
+            text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px;
+            bottom: 0px;
+            width: 50px;
+            height: 50px;
+
+        }
+
+        .logo-name {
+
+            display: flex;
+            text-margin: auto;
+            font-size: 28px;
+            font-weight: bold;
+            color: #334D3D;
+            top: 0px;
+            bottom: 0px;
+            white-space:nowrap;
+            line-height:1;
+
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative; /* For dropdowns */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a:hover {
+            color: red; /* Example hover color */
+        }
+
+        .dropdown .arrow {
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            top: 100%; /* Position below the parent link */
+            left: 0;
+
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .main-AU {
+            flex-direction: column;
+            width: 80%; /* Adjusted width for better responsiveness */
+            max-width: 800px; /* Max width to keep content readable */
+            margin: 20px auto; /* Add margin for spacing and centering */
+            padding: 20px;
+            box-sizing: border-box; /* Include padding in width calculation */
+        }
+
+        .main-AU p {
+            margin-bottom: 1em; /* Space out paragraphs */
+            line-height: 1.6; /* Improve readability */
+        }
+
+        /* "Let's Talk" section styling */
+        .contact-menu {
+            display: flex;
+            flex-wrap: nowrap; /* PREVENT WRAPPING: Keep boxes in one row */
+            justify-content: center; /* Center the boxes */
+            gap: 20px; /* Space between boxes */
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #fff; /* White background for the box */
+            border: 1px solid black; /* Solid black border for the main box */
+            border-radius: 10px; /* Rounded corners for the main box */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Softer shadow */
+            overflow-x: auto; /* Allow horizontal scrolling if content is too wide */
+        }
+
+        .contact-menu-inner {
+            flex: 1; /* Allow items to grow and shrink equally */
+            min-width: 200px; /* Allow shrinking more, adjust if content gets too squished */
+            padding: 20px;
+            border-right: 1px solid black; /* Solid black border for separation */
+            box-sizing: border-box; /* Include padding in width calculation */
+            text-align: left; /* Align text within columns */
+        }
+
+        .contact-menu-inner:last-child {
+            border-right: none; /* No border on the last item */
+        }
+
+        .contact-menu-inner h4 {
+            font-size: 1.2em;
+            color: #334D3D;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .contact-menu-inner p,
+        .contact-menu-inner ul {
+            font-size: 1em;
+            color: #555;
+            margin: 0;
+        }
+
+        .contact-menu-inner ul {
+            list-style: none; /* Remove bullet points */
+            padding: 0;
+        }
+
+        .contact-menu-inner ul li {
+            margin-bottom: 5px;
+            display: flex; /* For aligning icon and text */
+            align-items: center;
+            gap: 0.5rem; /* Space between icon and text */
+        }
+        
+        .contact-menu-inner ul li img {
+            width: 20px; /* Size for social media icons */
+            height: 20px;
+            object-fit: contain;
+        }
+
+        /* Nested HQ box styling */
+        .hq-location-box {
+            border: 1px solid black; /* Black border for the inner HQ box */
+            padding: 15px;
+            margin-top: 15px; /* Space from HQ heading */
+            text-align: center;
+        }
+
+        .h-center {
+            text-align: center;
+            font-size: 50px; /* Keep large font for headings */
+            margin-top: 40px; /* Space above headings */
+            margin-bottom: 20px; /* Space below headings */
+        }
+
+        /* Image sections */
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap; /* Allow images to wrap */
+            gap: 20px; /* Space between images */
+            justify-content: center; /* Center images */
+            margin-top: 30px;
+        }
+
+        .image-gallery img {
+            width: calc(50% - 10px); /* Two images per row with gap */
+            max-width: 400px; /* Max width for each image */
+            height: auto;
+            border-radius: 8px; /* Rounded corners for images */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Map styling */
+        #contact-menu-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%; /* Occupy full width of parent */
+            max-width: 800px; /* Max width for the map container */
+            margin: 30px auto; /* Center the map */
+            height: 400px; /* Fixed height for the map */
+            border-radius: 10px; /* Rounded corners for the map iframe */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Shadow for the map */
+        }
+
+        #contact-menu-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none; /* Remove default iframe border */
+            border-radius: 10px; /* Ensure iframe matches container border-radius */
+        }
+        
+        
+        /* Footer styling */
+        footer {
+            background-color: #A0C878;
+            color: #000;
+            text-align: center;
+            padding: 20px 0; /* More padding for a better look */
+            margin-top: auto; /* Push footer to the bottom */
+            width: 100%;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1); /* Shadow for footer */
+        }
+
+        footer h4 {
+            margin: 0;
+            font-size: 1em;
+        }
+	   
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    </style>
+</head>
+<body>
+    <header>
+    	<nav class="navbar">
+            <div class="logo" style="margin-left: -120px">
+                <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">
+            </div>
+            <div class="logo-name" style="margin-left: -430px">
+                Study Bloom
+            </div>
+            <ul class="nav-links">
+                <li><a href="HomePage.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Membership <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="LoginPage.html">Member Home</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="UpcomingEvents.html">Upcoming Events</a>
+                        <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                        <a href="ResourcesLibrary.html" target="_parent">Resource Library</a>
+                        <a href="Job&Intership.html">Job & Internship Opportunity</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Contact <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="ContactUs.html">Contact Us</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">About <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="ProjectShowcase.html">Project Showcase</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        
+     
+
+    </header>
+    <div class="main-AU">
+        <h1 class="h-center" style="margin-top:10px">About Us</h1>
+        <p>Study Bloom is a student-centric digital platform developed to enrich the academic and professional journey of learners in the field of information technology. Born out of a need to bridge the gap between theoretical education and practical industry readiness, Study Bloom offers a centralized hub for students, educators, and aspiring IT professionals to access valuable resources, participate in educational events, and explore career development opportunities.</p>
+        <p>The platform is structured to encourage collaborative learning and community engagement. With features such as the Resources Library, Workshops & Tutorials, Job and Internship Opportunities, and Event Participation, users are empowered to continuously develop their skills and connect with the wider academic and professional community.</p>
+        <p>Study Bloom also provides interactive spaces like the Forum, where students can share ideas and collaborate on projects, as well as the Project Showcase and Gallery & Achievements sections, which highlight user accomplishments and foster motivation.</p>
+        <p>We are committed to providing accessible, up-to-date, and practical tools that support lifelong learning and self-development. Through innovation, inclusivity, and a focus on user experience, Study Bloom aims to become a vital part of every student's academic toolkit.</p>
+
+        <!-- Image Gallery Section -->
+        <div class="image-gallery">
+            <img src="study-notebooks.jpg" alt="Study Notebooks">
+            <img src="e-learning-student-studying-online-class-via-laptop-computer-online-study-concept-free-photo.jpg" alt="E-learning student studying online">
+        </div>
+
+        <h2 class="h-center">Location</h2>
+        <div id="contact-menu-container">
+            <a href="https://yandex.com/maps/org/asia_pacific_university_of_technology_innovation/25024531529/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;z-index: 2;">Asia Pacific University of Technology & Innovation</a>
+            <a href="https://yandex.com/maps/10604/kuala-lumpur/category/university/184106140/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;z-index: 2;">ВУЗ в Куала‑Лумпуре</a>
+            <iframe src="https://yandex.com/map-widget/v1/?ll=101.686717%2C3.139490&mode=search&oid=25024531529&ol=biz&z=12.35" width="560" height="400" frameborder="1" allowfullscreen="true" style="position:relative;" target="_parent"></iframe>
+        </div>
+
+        <h2 class="h-center">Let's Talk</h2>
+        <div class="contact-menu">
+            <div class="contact-menu-inner">
+                <h4>HQ</h4>
+                <p>Jalan Teknologi 5,<br> Taman Teknologi Malaysia,<br> 57000 Kuala Lumpur,<br> Wilayah Persekutuan Kuala Lumpur</p>
+            </div>          
+            <div class="contact-menu-inner">
+                <h4>Contact Number</h4>
+                <p>- 012-345-6789</p>
+                <h4>Email</h4>
+                <p>- studyBloom@gmail.com</p>
+            </div>
+            <div class="contact-menu-inner">
+                <h4>Social Media</h4>
+                <ul>
+                    <li><img src="https://placehold.co/20x20/cccccc/000000?text=IG" alt="Instagram Icon"> Study_Bloom_my</li>
+                    <li><img src="https://placehold.co/20x20/cccccc/000000?text=FB" alt="Facebook Icon"> Study_Bloom</li>
+                    <li><img src="https://placehold.co/20x20/cccccc/000000?text=TW" alt="Twitter Icon"> Study_Bloom_apu</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    <footer>
+        <h4>&copy; Study Bloom</h4>
+    </footer>
+    
+    
+    
+    
+        
+</body>
+</html>

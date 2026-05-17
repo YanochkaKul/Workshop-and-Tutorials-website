@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Upcoming Events</title>
+    
+     <link href="upcomingevents.css" rel="stylesheet">
+
+ </head>
+ 
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo" style="margin-left: -120px">
+            <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">   
+        </div>
+        <div class="logo-name" style="margin-left: -430px">
+            Study Bloom
+        </div>
+        <ul class="nav-links">
+            <li><a href="HomePage.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Membership <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="LoginPage.html">Member Home</a>
+               	</div>
+            </li>
+            <li class="dropdown">
+                <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="ResourcesLibrary.html">Resource Library</a>
+                    <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                    <a href="Job&Intership.html">Job & Internship Opportunity</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#">Contact <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="FAQ.html">FAQ</a>
+                    <a href="ContactUs.html">Contact Us</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#">About <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="AboutUs.html">About Us</a>
+                    <a href="ProjectShowcase.html">Project Showcase</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</header>
+    <!-- Upcoming Events Section -->
+<div class="section">
+  <h1 style="font-size:50px">Upcoming Events</h1>
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+        <img src="UP1.png" style="width:100%">
+      </div>
+      <div class="mySlides fade">
+        <img src="UP2.png" style="width:100%">
+      </div>
+      <div class="mySlides fade">
+        <img src="UP3.png" style="width:100%">
+      </div>
+      <div class="mySlides fade">
+        <img src="UP4.png" style="width:100%">
+      </div>
+      <div class="mySlides fade">
+        <img src="UP5.png" style="width:100%">
+      </div>
+      <div class="mySlides fade">
+        <img src="UP6.png" style="width:100%">
+      </div>
+      <div class="mySlides fade">
+        <img src="UP7.png" style="width:100%">
+      </div>
+
+      <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+      <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+  </div>
+          
+
+    <div class="section">
+    <h1>Past Events (Most Popular In Year 2024)</h1>
+    
+    <div class="past-events-container">
+        <div class="past-event">
+            <h3>Event 1</h3>
+            <img src="PE1.png" alt="Image 1">
+        </div>
+                 <div class="past-event">
+            <h3>Event 2</h3>
+            <img src="PE2.png" alt="Image 2">
+        </div>
+    </div>
+</div>
+   <div class="footer">
+    &copy; Study Bloom
+</div>
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  if (n > slides.length) { slideIndex = 1 }
+  if (n < 1) { slideIndex = slides.length }
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slides[slideIndex - 1].style.display = "block";
+}
+</script>

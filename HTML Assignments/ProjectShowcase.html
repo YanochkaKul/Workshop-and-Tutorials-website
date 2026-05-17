@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Project Showcase</title>
+    <link href="ProjectShowcase.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo" style="margin-left: -140px">
+            <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">   
+        </div>
+        <div class="logo-name" style="margin-left: -410px">
+            Study Bloom
+        </div>
+        <ul class="nav-links">
+            <li><a href="HomePage.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Membership <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="LoginPage.html">Member Home</a>                
+               	</div>
+            </li>
+            <li class="dropdown">
+                <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="UpcomingEvents.html">Upcoming Events</a>
+                    <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                    <a href="ResourcesLibrary.html">Resource Library</a>
+                    <a href="Job&Intership.html">Job & Internship Opportunity</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#">Contact <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="FAQ.html">FAQ</a>
+                    <a href="ContactUs.html">Contact Us</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#">About <span class="arrow">&#9662;</span></a>
+                <div class="dropdown-content">
+                    <a href="AboutUs.html">About Us</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<div class="section">
+        <h1 style="font-size:50px ; text-align:center">Gallery</h1>
+
+<main>
+<div class="slideshow-container">
+
+<div class="mySlides fade">
+  <div class="numbertext">1/8</div>
+  <img src="CAMPUS .2.jpg" style="width:100%">
+  <div class="text">Campus</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">2/8</div>
+  <img src="CAMPUS.1.jpg" style="width:100%">
+  <div class="text">"Night"Campus</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">3/8</div>
+  <img src="CAMPUS 3.png" style="width:100%">
+  <div class="text">Library</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">4/8</div>
+  <img src="CAMPUS 4.jpg" style="width:100%">
+  <div class="text">Auditorium</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">5/8</div>
+  <img src="CAMPUS 5.jpg" style="width:100%">
+  <div class="text">Auditorium</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">6/8</div>
+  <img src="CAMPUS 6.jpg" style="width:100%">
+  <div class="text">Cafeteria</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">7/8</div>
+  <img src="CAMPUS 7.jpg" style="width:100%">
+  <div class="text">TECH Lab</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">8/8</div>
+  <img src="CAMPUS 8.jpg" style="width:100%">
+  <div class="text">Event</div>
+</div>
+
+<a class="prev" onclick="plusSlides(-1)">❮</a>
+<a class="next" onclick="plusSlides(1)">❯</a>
+
+</div>
+<br>
+
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span> 
+  <span class="dot" onclick="currentSlide(2)"></span> 
+  <span class="dot" onclick="currentSlide(3)"></span> 
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+  <span class="dot" onclick="currentSlide(6)"></span>
+  <span class="dot" onclick="currentSlide(7)"></span>
+  <span class="dot" onclick="currentSlide(8)"></span>
+</div>
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+</script>
+
+<div class="section">
+
+        <h1 style="font-size:50px ; text-align:center ; margin-top: 100px; margin-bottom: 50px; ">Award & Achievement</h1>
+       <main>
+             <div class="slideshow-container">
+
+<div class="mySlides2">
+  <div class="numbertext">2/7</div>
+  <img src="CERT1.png" style="width:100%">
+  <div class="text">"Night"Campus</div>
+</div>
+
+<div class="mySlides2">
+  <div class="numbertext">3/7</div>
+  <img src="CERT2.png" style="width:100%">
+  <div class="text">Library</div>
+</div>
+
+<div class="mySlides2">
+  <div class="numbertext">4/7</div>
+  <img src="CERT 4.png" style="width:100%">
+  <div class="text">Auditorium</div>
+</div>
+
+<div class="mySlides2">
+  <div class="numbertext">5/7</div>
+  <img src="CERT 5.png" style="width:100%">
+  <div class="text">Auditorium</div>
+</div>
+
+<div class="mySlides2">
+  <div class="numbertext">6/7</div>
+  <img src="CERT 6.png" style="width:100%">
+  <div class="text">Cafeteria</div>
+</div>
+
+<div class="mySlides2">
+  <div class="numbertext">7/7</div>
+  <img src="CERT 7.png" style="width:100%">
+  </div>
+
+<a class="prev2" onclick="plusSlides2(-1)">❮</a>
+<a class="next2" onclick="plusSlides2(1)">❯</a>
+
+</div>
+<br>
+
+<div style="text-align:center">
+  <span class="dot2" onclick="currentSlide2(2)"></span> 
+  <span class="dot2" onclick="currentSlide2(3)"></span> 
+  <span class="dot2" onclick="currentSlide2(4)"></span>
+  <span class="dot2" onclick="currentSlide2(5)"></span>
+  <span class="dot2" onclick="currentSlide2(6)"></span>
+  <span class="dot2" onclick="currentSlide2(7)"></span>
+</div>
+
+<script>
+let slideIndex2 = 1;
+showSlides2(slideIndex2);
+
+function plusSlides2(n) {
+  showSlides2(slideIndex2 += n);
+}
+
+function currentSlide2(n) {
+  showSlides2(slideIndex2 = n);
+}
+
+function showSlides2(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides2");
+  let dots = document.getElementsByClassName("dot2");
+  if (n > slides.length) {slideIndex2 = 1}
+  if (n < 1) {slideIndex2 = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex2-1].style.display = "block";  
+  dots[slideIndex2-1].className += " active";
+}
+</script>
+        </div>
+    </div>
+
+<footer>
+    <section class="footer">
+        <p>&copy; Study Bloom</p>
+    </section>
+</footer>
+
+</body>
+</html>

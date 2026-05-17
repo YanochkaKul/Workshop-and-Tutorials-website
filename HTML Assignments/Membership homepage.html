@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Page</title>
+   
+   
+	<style>
+		header {
+            background-color: #A0C878;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+                    
+        }
+
+        .logo {
+        	
+        	display: flex;
+        	text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px; 
+            bottom: 0px; 
+            width: 50px; 
+            height: 50px;
+            
+        }
+        .logo img {
+	  		height: 40px;
+	  
+	  	}
+	                   
+	    .slide img {
+		    width: 500px;
+		    height: 300px;
+		    object-fit: cover; /* 圖片超出就裁切保持比例 */
+		    border-radius: 10px;
+			}
+	        
+		.logo-name {
+		        display: flex;
+		        text-margin: auto;
+		        font-size: 28px;
+		        font-weight: bold;
+		        color: #334D3D;
+		        top: 0px; 
+		        bottom: 0px; 
+		        white-space:no-wrap;
+		        line-height:1;            
+	    	}
+	        
+	        	        
+	        .nav-links {
+	            list-style: none;
+	            margin: 0px;
+	            padding: 0px;
+	            display: flex;
+	            
+	        }
+	
+	        .nav-links li {
+	            margin-left: 30px;
+	            position: relative; /* For dropdowns */
+	        }
+	
+	        .nav-links a {
+	            text-decoration: none;
+	            color: black;
+	            font-weight: bold;
+	            padding: 10px 0;
+	            transition: color 0.3s ease;
+	            display: flex;
+	            align-items: center;
+	        }
+	
+	        .nav-links a:hover {
+	            color: red; /* Example hover color */
+	        }
+	
+	        .dropdown .arrow {
+	            font-size: 10px;
+	            margin-left: 5px;
+	        }
+	
+	        .dropdown-content {
+	            display: none;
+	            position: absolute;
+	            background-color: #f9f9f9;
+	            min-width: 160px;
+	            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+	            z-index: 1;
+	            top: 100%; /* Position below the parent link */
+	            left: 0;
+	             
+	        }
+	
+	        .dropdown-content a {
+	            color: black;
+	            padding: 12px 16px;
+	            text-decoration: none;
+	            display: block;
+	            text-align: left;
+	        }
+	
+	        .dropdown-content a:hover {
+	            background-color: #ddd;
+	        }
+	
+	        .dropdown:hover .dropdown-content {
+	            display: block;
+	        }
+	        
+	                
+			.footer {
+	            text-align: center;
+	            padding: 20px;
+	            background-color: #A0C878;
+	            color: black;
+	            width: 100%;
+	            max-width: auto;
+	            box-sizing: border-box;  
+	            margin-bottom: 0px;
+	            border-top-left-radius: 0px; 
+	            border-top-right-radius: 0px;
+	        }
+	
+	        footer p {
+	            margin: 0;
+	            font-size: 1.0em;
+	        }
+	        
+	        .main-content {
+	            padding: 20px;
+	        }
+	        .top-section {
+			  display: flex;
+			  align-items: flex-start; /* 讓文字靠上 */
+			  gap: 20px;
+			}
+			.top-section .image-box {
+			  flex: 1;
+			  max-width: 50%;
+			}
+			.image-box {
+			  flex: 1;
+			  max-width: 50%; /* 控制圖片最大寬度 */
+			}
+			.image-box img {
+			  display:block;
+			  margin:10px auto 0 auto;
+			  width: 50%;
+			  height: 50%;
+			  border-radius: 10px;
+			}
+			.desc-box {
+			  flex: 1;
+			  padding: 20px;
+			}
+			.benefits-title {
+			  font-size: 32px; /* 或你可以調到更大 */
+			  margin-top: 0; 
+			  margin-bottom: 10px;
+			}
+			
+			/* 放大副標題 */
+			.benefits-text {
+			  font-size: 20px; /* 比原本大 */
+			  line-height: 1.5;
+			}
+			     .qna-section {
+			  display: flex;
+			  flex-wrap: wrap;
+			  gap: 20px;
+			  justify-content: center;
+			  margin-top: 30px;
+			}
+			
+			.qna-box {
+			  border: 1px solid #aaa;
+			  padding: 15px;
+			  width: 300px;
+			  border-radius: 8px;
+			  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+			  background-color: #f9f9f9;
+			}
+			
+			.qna-box h3 {
+			  font-size: 18px;
+			  margin-bottom: 10px;
+			}
+			
+			.qna-box p.answer {
+			  font-size: 14px;
+			  margin-top: 10px;
+			}
+			
+			.view-more {
+			  padding: 5px 10px;
+			  background-color: #A0C878;
+			  color: white;
+			  border: none;
+			  border-radius: 5px;
+			  cursor: pointer;
+			}
+			
+			.view-more:hover {
+			  background-color: #8ab15d;
+			}
+			footer {
+			  background-color: #A0C878;
+			  color: #000;
+			  text-align: center;
+			  padding: 10px 0;
+			}
+			.slideshow-container {
+			  position: relative;
+			  max-width: 1000px;
+			  margin: auto;
+			  }
+			  body {
+			    background-color: #FAF6E9;  
+			        margin: 0;
+			    font-family: Arial, sans-serif;
+			}
+			.mySlides {
+			  display: none; 
+			  }
+			  .text {
+			  color: #f2f2f2;
+			  font-size: 20px;
+			  padding: 8px 12px;
+			  position: absolute;
+			  bottom: 8px;
+			  width: 100%;
+			  text-align: center;
+			  background: rgba(0, 0, 0, 0.5);
+			
+			}
+			.top-section {
+			  display: flex;
+			  align-items: flex-start; /* 讓文字靠上 */
+			  gap: 20px;
+			}
+			
+						
+		
+
+
+
+
+
+	</style>
+</head>
+<body>
+    <header>
+	    <nav class="navbar">
+	        <div class="logo" style="margin-left: -120px">
+	            <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">   
+	        </div>
+	        <div class="logo-name" style="margin-left: -350px">
+	            Study Bloom
+	        </div>
+	        <ul class="nav-links">
+	            <li><a href="HomePage.html">Home</a></li>
+	            <li class="dropdown">
+	                <a href="#">Membership <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="eventparticipate.html">Event Participate</a>
+	                    <a href="merchandise.html">Merchandise</a>
+	                    <a href="Forum.html">Forum</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="UpcomingEvents.html">Upcoming Events</a>
+                        <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                        <a href="ResourcesLibrary.html" target="_parent">Resource Library</a>
+                        <a href="Job&Intership.html">Job & Internship Opportunity</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">Contact <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="FAQ.html">FAQ</a>
+	                    <a href="ContactUs.html">Contact Us</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">About <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="AboutUs.html">About Us</a>
+	                    <a href="ProjectShowcase.html">Project Showcase</a>
+	                </div>
+	            </li>
+	         	<li> 
+	         		<div class="logo">
+	         			<a href="UserProfile.html">
+	            			<img src="MPP.png" alt="User Profile" style="top: 0px; bottom: 0px; width: auto; height: auto; border-radius: 100%">   
+	        			</a>
+	        		</div>
+	        	</li>
+	        </ul>
+	    </nav>
+	</header>
+
+    	
+    	<h1 style="text-align:center; font-size: 50px;">Membership</h1>
+    	
+		<div class="main-content">
+		  <div class="top-section">
+		    <div class="image-box">
+		      <img src="MB.png" alt="Membership Image" style="width: 45%; margin-center: 10px;">
+		      <div class="desc-box">
+		        <h1 class="benefits-title">Benefits of Joining Membership:</h1>
+		        <p style="font-size: 20px; line-height: 1.5;">
+		          At Study Bloom, we value each and every member of our community. As a token of appreciation for your support, we are excited to bring you exclusive benefits and exciting opportunities.
+		          Lucky Draw COMING SOON! Electronic gadgets such as iPad, AirPods, and Mac are waiting for you to collect!
+		          By joining us, you not only gain access to valuable resources and networking opportunities, but also enjoy special rewards designed to support your academic and personal growth.
+		        </p>
+		      </div>
+		    </div>
+		
+		    <div class="image-box" style="margin-top: 20px;">
+		      <img src="MB2.png" alt="Membership Image" style="width: 45%; margin-center: 10px;">
+		      <div class="desc-box">
+		        <h1 class="benefits-title">More Member Advantages:</h1>
+		        <p style="font-size: 20px; line-height: 1.5;">
+		          Join Study Bloom Membership and enjoy exclusive discounted packages! We understand the needs of students in both academic and daily life, which is why we offer affordable plans tailored just for you. 
+		          From learning resources and workshops to exciting lucky draws for the latest electronic gadgets, we are committed to providing the most convenient and thoughtful services to make your study journey easier and more rewarding!
+		        </p>
+		      </div>
+		    </div>
+		
+		  </div>
+		</div>       
+		 <div class="qna-section">
+		  <div class="qna-box">
+		    <h3>How to join Study Bloom membership?</h3>
+		    <p class="answer" style="display: none;">To join, simply register through our website and complete the payment process. Our team will verify and activate your membership within 24 hours.</p>
+		    <button class="view-more">View More</button>
+		  </div>
+		
+		  <div class="qna-box">
+		    <h3>What benefits do members get?</h3>
+		    <p class="answer" style="display: none;">Members enjoy discounted packages, access to exclusive resources, participation in lucky draws, and networking opportunities.</p>
+		    <button class="view-more">View More</button>
+		  </div>
+		
+		  <div class="qna-box">
+		    <h3>How to participate in the lucky draw?</h3>
+		    <p class="answer" style="display: none;">Once you become a member, you’ll automatically be enrolled in our upcoming lucky draws. Keep an eye on your email for more details.</p>
+		    <button class="view-more">View More</button>
+		  </div>
+		</div>
+<script>
+document.querySelectorAll('.view-more').forEach(button => {
+  button.addEventListener('click', function() {
+    const answer = this.previousElementSibling;
+    if (answer.style.display === "none") {
+      answer.style.display = "block";
+      this.textContent = "View Less";
+    } else {
+      answer.style.display = "none";
+      this.textContent = "View More";
+    }
+  });
+});
+</script>
+  <footer>
+  &copy; Study Bloom
+</footer>
+</body>
+</html>

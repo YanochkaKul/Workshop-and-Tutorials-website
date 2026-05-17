@@ -1,0 +1,267 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Merchandise page</title>
+    <style>
+    	header {
+            background-color: #A0C878;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+                    
+        }
+
+        .logo {
+        	
+        	display: flex;
+        	text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px; 
+            bottom: 0px; 
+            width: 50px; 
+            height: 50px;
+            
+        }
+        .logo img {
+	  		height: 40px;
+	  
+	  	}
+	                   
+	    .slide img {
+		    width: 500px;
+		    height: 300px;
+		    object-fit: cover; /* 圖片超出就裁切保持比例 */
+		    border-radius: 10px;
+			}
+	        
+		.logo-name {
+		        display: flex;
+		        text-margin: auto;
+		        font-size: 28px;
+		        font-weight: bold;
+		        color: #334D3D;
+		        top: 0px; 
+		        bottom: 0px; 
+		        white-space:no-wrap;
+		        line-height:1;            
+	    	}
+	        
+	        	        
+	        .nav-links {
+	            list-style: none;
+	            margin: 0px;
+	            padding: 0px;
+	            display: flex;
+	            
+	        }
+	
+	        .nav-links li {
+	            margin-left: 30px;
+	            position: relative; /* For dropdowns */
+	        }
+	
+	        .nav-links a {
+	            text-decoration: none;
+	            color: black;
+	            font-weight: bold;
+	            padding: 10px 0;
+	            transition: color 0.3s ease;
+	            display: flex;
+	            align-items: center;
+	        }
+	
+	        .nav-links a:hover {
+	            color: red; /* Example hover color */
+	        }
+	
+	        .dropdown .arrow {
+	            font-size: 10px;
+	            margin-left: 5px;
+	        }
+	
+	        .dropdown-content {
+	            display: none;
+	            position: absolute;
+	            background-color: #f9f9f9;
+	            min-width: 160px;
+	            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+	            z-index: 1;
+	            top: 100%; /* Position below the parent link */
+	            left: 0;
+	             
+	        }
+	
+	        .dropdown-content a {
+	            color: black;
+	            padding: 12px 16px;
+	            text-decoration: none;
+	            display: block;
+	            text-align: left;
+	        }
+	
+	        .dropdown-content a:hover {
+	            background-color: #ddd;
+	        }
+	
+	        .dropdown:hover .dropdown-content {
+	            display: block;
+	        }
+	        
+	        body{
+		        margin: 0;
+	            font-family: Arial, sans-serif; 
+	            background-color: #FAF6E9; 
+	            color: #black;
+	            display: flex;
+	            flex-direction: column;
+	            min-height: 100vh;
+	            max-width: auto; 
+            }
+            
+			.main{
+			    display: flex;
+			    justify-content: center;
+			}
+			.main-AU{
+			    margin: 50px;
+			}
+
+
+	    	.products{
+		        display: flex;
+		        justify-content: center;
+		    }
+		    .products-item{
+		        width: 35%;
+		        padding: 20px;
+		
+		    }
+	    
+	    	.h-center{
+	        	text-align: center;
+	    	}
+	
+	    	.footer {
+			 	text-align: center;
+			  	padding: 20px;
+			  	background-color: #A0C878;
+			  	color: black;
+			  	width: 100%;
+			  	max-width: auto;
+			  	box-sizing: border-box;  
+			  	margin-bottom: 0px;
+			  	border-top-left-radius: 0px; 
+			  	border-top-right-radius: 0px;
+			}
+		
+			footer p {
+				margin: 0;
+				font-size: 1.0em;
+			}
+	
+    
+    
+    
+    </style>
+</head>
+<body>
+    <header>
+    	<nav class="navbar">
+	        <div class="logo" style="margin-left: -120px">
+	            <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">   
+	        </div>
+	        <div class="logo-name" style="margin-left: -350px">
+	            Study Bloom
+	        </div>
+	        <ul class="nav-links">
+	            <li><a href="HomePage.html">Home</a></li>
+	            <li class="dropdown">
+	                <a href="#">Membership <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="Membership homepage.html">Member Home</a>
+	                    <a href="eventparticipate.html">Event Participate</a>
+	                    <a href="Forum.html">Forum</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="UpcomingEvents.html">Upcoming Events</a>
+                        <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                        <a href="ResourcesLibrary.html" target="_parent">Resource Library</a>
+                        <a href="Job&Intership.html">Job & Internship Opportunity</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">Contact <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="FAQ.html">FAQ</a>
+	                    <a href="ContactUs.html">Contact Us</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">About <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="AboutUs.html">About Us</a>
+	                    <a href="ProjectShowcase.html">Project Showcase</a>
+	                </div>
+	            </li>
+	         	<li> 
+	         		<div class="logo">
+	         			<a href="UserProfile.html">
+	            			<img src="MPP.png" alt="User Profile" style="top: 0px; bottom: 0px; width: auto; height: auto; border-radius: 100%">   
+	        			</a>
+	        		</div>
+	        	</li>
+
+	         	
+	        </ul>
+	    </nav>
+
+        
+       
+        
+                
+
+    </header>
+    
+    <h1 class="h-center" style="font-size: 50px;">Merchandise</h1>
+    <b class="h-center">Show your support for learning, growth, and community with official Study Bloom merchandise. Every item reflects our shared commitment to education and helps promote the spirit of collaboration on and off the platform.</b>
+    <div class="products">
+        <div class="products-item">
+            <h4 style="font-size: 28px;">Study Bloom Logo T-Shirt</h4>
+            <img style="width: 100%;" src="T-Shirt.png" alt=""/>
+            <p>A soft, unisex cotton T-shirt featuring the Study Bloom logo on the chest. Comfortable for everyday wear — perfect for classes, meetups, or just showing your community pride.</p>
+            <span>RM49.00</span>
+        </div>
+        <div class="products-item">
+            <h4 style="font-size: 28px;">Study Bloom Eco Notebook</h4>
+            <img style="width: 100%;" src="notebook.png" alt=""/>
+            <p>An eco-friendly spiral notebook made from recycled materials, featuring the Study Bloom flower-and-book emblem on the cover. Ideal for lecture notes, brainstorming, or journaling your goals.</p>
+            <span>RM25.00</span>
+        </div>
+    </div>
+    
+
+    <footer>
+        <section class="footer">
+            <p>&copy; Study Bloom</p>
+        </section>
+    </footer>
+    
+</body>
+</html>

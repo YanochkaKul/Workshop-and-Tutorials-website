@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FAQ - Study Bloom</title>
+  <style>
+  		body {
+            margin: 0;
+            font-family: Arial, sans-serif; /* Or 'Times New Roman' for a more traditional look like the example */
+            background-color: #FAF6E9; /* Light background for the main content area */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            
+        }
+        
+        header {
+            background-color: #A0C878;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+
+        }
+
+        .logo {
+
+            display: flex;
+            text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px;
+            bottom: 0px;
+            width: 50px;
+            height: 50px;
+
+        }
+
+        .logo-name {
+
+            display: flex;
+            text-margin: auto;
+            font-size: 28px;
+            font-weight: bold;
+            color: #334D3D;
+            top: 0px;
+            bottom: 0px;
+            white-space:nowrap;
+            line-height:1;
+
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative; /* For dropdowns */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a:hover {
+            color: red; /* Example hover color */
+        }
+
+        .dropdown .arrow {
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            top: 100%; /* Position below the parent link */
+            left: 0;
+
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+
+  
+  
+	  	.faq{
+	        display: flex;
+	        flex-direction: column;
+	        width: 800px;
+	        margin: auto;
+		}
+	
+		summary{
+		    cursor: pointer;
+		    display: flex;
+		}
+		.question {
+		      cursor: pointer;
+		      display: flex;
+		      align-items: center;
+		      font-weight: bold;
+		      line-height: 40px;
+		      
+		      
+		 }
+	    
+	
+	    summary::marker {
+	      display: none;
+	    }
+	
+	    .arrow {
+	      margin-right: 8px;
+	      transition: transform 0.3s;
+	    }
+	
+	    details[open] .arrow {
+	      transform: rotate(90deg);
+	    }
+	    
+    /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #A0C878;
+            color: black;
+            width: 100%;
+            max-width: auto;
+            box-sizing: border-box;
+            margin-bottom: 0px;
+            border-top-left-radius: 0px;
+            border-top-right-radius: 0px;
+            margin-top:20px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1.0em;
+        }
+
+  
+  
+  
+  
+  
+  
+  
+  </style>
+</head>
+<body>
+    <header>
+    	<nav class="navbar">
+            <div class="logo" style="margin-left: -120px">
+                <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">
+            </div>
+            <div class="logo-name" style="margin-left: -398px">
+                Study Bloom
+            </div>
+            <ul class="nav-links">
+                <li><a href="HomePage.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Membership <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="LoginPage.html">Member Home</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="UpcomingEvents.html">Upcoming Events</a>
+                        <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                        <a href="ResourcesLibrary.html" target="_parent">Resource Library</a>
+                        <a href="Job&Intership.html">Job & Internship Opportunity</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Contact <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="ContactUs.html">Contact Us</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">About <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="AboutUs.html">About Us</a>
+                        <a href="ProjectShowcase.html">Project Showcase</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="faq">
+        
+	    <h2 style="margin-top: 70px; font-size:50px">Frequently Asked Questions</h2>
+	  <hr>
+	
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>What is the purpose of the Study Bloom platform and who is it intended for? </summary>
+	    <p>Study Bloom is designed as a centralized, web-based educational platform aimed at students, educators, and IT professionals. Its primary purpose is to enhance student engagement, support learning and professional growth, and offer a variety of academic tools and opportunities. It targets users who want access to upcoming events, study resources, workshops, and job or internship opportunities within the IT and education sectors.</p>
+	  </details>
+	
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>What types of educational content and resources can I find on Study Bloom?</summary>
+	    <p>The platform provides a wide range of educational content including a Resources Library filled with study materials, sample papers, and guides. It also features a Workshop & Tutorials section that supports deeper learning and skill development. All content is tailored to help users improve academically and professionally, and is designed for accessibility and ease of use.</p>
+	  </details>
+	
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>How does Study Bloom improve user experience and address problems seen in other educational platforms?</summary>
+	    <p>Study Bloom tackles several common issues like outdated resources, lack of interactivity, and poor user engagement by offering a responsive design, structured content, and accessibility compliance. It features intuitive navigation, interactive elements like forums and event sign-ups, and is designed to be mobile-friendly and user-centered.</p>
+	  </details>
+	
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>Who are the intended users of Study Bloom?</summary>
+	    <p>The primary target audiences include students seeking both theoretical and practical knowledge, educators in need of teaching tools, and IT professionals looking to stay updated with industry trends. The platform also caters to self-learners and academic institutions interested in providing accessible and up-to-date educational content.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>What future improvements are planned for Study Bloom to enhance its functionality?</summary>
+	    <p>Planned future enhancements include more advanced responsive design using scalable vector graphics, real-time collaboration tools, progress tracking, CMS integration for easier content updates, API connections for third-party services, improved visual design, and stronger security measures to protect user data and ensure compliance with industry standards.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>Is Study Bloom a free platform, or does it offer paid memberships?</summary>
+	    <p>Study Bloom offers a tiered membership model. There is a free tier providing access to core resources and basic features. For more extensive content, advanced tools, and exclusive opportunities like mentorship or premium workshops, paid membership options are available. Details on pricing and features for each tier can be found on our "Membership" page.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span> How often is the content in the Resource Library updated?</summary>
+	    <p>We are committed to keeping our Resource Library current and relevant. New materials, updated guides, and fresh insights are added regularly, with content reviews and updates occurring on a monthly basis to ensure accuracy and reflect the latest trends in IT and education.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>Can I contribute my own study materials or resources to Study Bloom?</summary>
+	    <p>Yes, Study Bloom encourages community contributions! We have a process for users, especially educators and experienced professionals, to submit their own high-quality study materials, articles, or tutorials for review. Approved content can be featured in our Resource Library, providing a platform for sharing knowledge and enhancing our collective learning environment. Please refer to our "Contribution Guidelines" for more details.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>What kind of IT job and internship opportunities are listed on the platform?</summary>
+	    <p>Our "Job & Internship Opportunity" section features a curated list of openings from various companies and organizations in the IT sector. These include roles for software development, data analysis, cybersecurity, web design, and more. We aim to connect our users with relevant and valuable career pathways, from entry-level internships to more experienced positions.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>How does Study Bloom ensure the accuracy and quality of its resources?</summary>
+	    <p>Study Bloom maintains a rigorous quality control process. All resources, including articles, guides, and workshop materials, undergo a review by subject matter experts and educational professionals to ensure accuracy, pedagogical effectiveness, and relevance before being published on the platform.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>Is there a community forum or discussion area on Study Bloom?</summary>
+	    <p>Yes, Study Bloom offers interactive community features, including forums and discussion boards. These spaces are designed to foster peer-to-peer learning, allow users to ask questions, share insights, and collaborate on projects. We believe in the power of community to enhance the learning experience.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>What kind of support is available if I encounter technical issues or have questions about the platform?</summary>
+	    <p>Study Bloom provides comprehensive user support. You can reach out to us via our "Contact Us" page for email support. We also have a dedicated help center with guides and troubleshooting tips for common issues. For premium members, priority support may be available.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>How can Study Bloom help me prepare for specific certifications or exams?</summary>
+	    <p>While Study Bloom doesn't directly offer certification exams, our Resource Library and Workshop & Tutorials sections often contain materials, practice questions, and study guides tailored to popular IT and academic certifications. Our goal is to provide the foundational knowledge and practice necessary to aid in your exam preparation.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span> Can I access Study Bloom on my mobile device?</summary>
+	    <p>Absolutely! Study Bloom is designed with a responsive layout, meaning it adapts seamlessly to various screen sizes and devices, including smartphones and tablets. You can access all platform features and content on the go for convenient learning.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>What measures does Study Bloom take to protect user data and privacy?</summary>
+	    <p>Data privacy and security are paramount at Study Bloom. We implement robust security protocols, including encryption and secure server practices, to protect your personal information. Our privacy policy, available on the website, details how your data is collected, used, and protected in compliance with relevant data protection regulations.</p>
+	  </details>
+	  
+	  <details>
+	    <summary class="question"><span class="arrow">▶</span>How can I stay informed about upcoming events and new features on Study Bloom?</summary>
+	    <p>To stay updated on all upcoming events, new workshops, and platform feature releases, we encourage you to subscribe to our newsletter through the link at the bottom of our homepage. You can also regularly check the "Upcoming Events" section under "Resource & Knowledge" and follow our official social media channels for real-time announcements.</p>
+	  </details>
+
+	
+    </div>
+    
+    <footer>
+        <section class="footer">
+            <p>&copy; Study Bloom</p>
+        </section>
+
+    </footer>
+  
+</body>
+</html>

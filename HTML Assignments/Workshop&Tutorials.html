@@ -1,0 +1,384 @@
+﻿<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop and Tutorials</title>
+    <style>
+    	body {
+            margin: 0;
+            font-family: Arial, sans-serif; /* Or 'Times New Roman' for a more traditional look like the example */
+            background-color: #FAF6E9; /* Light background for the main content area */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            
+        }
+        
+        header {
+            background-color: #A0C878;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+
+        }
+
+        .logo {
+
+            display: flex;
+            text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px;
+            bottom: 0px;
+            width: 50px;
+            height: 50px;
+
+        }
+
+        .logo-name {
+
+            display: flex;
+            text-margin: auto;
+            font-size: 28px;
+            font-weight: bold;
+            color: #334D3D;
+            top: 0px;
+            bottom: 0px;
+            white-space:nowrap;
+            line-height:1;
+
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative; /* For dropdowns */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a:hover {
+            color: red; /* Example hover color */
+        }
+
+        .dropdown .arrow {
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            top: 100%; /* Position below the parent link */
+            left: 0;
+
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+    	
+    
+    	.search{
+	        border: solid 2px #1B4F30;
+	        border-radius: 50px;
+	        width: 50%;
+	        height: 40px;
+	
+	    }
+	    select{
+	        border: solid 2px #1B4F30;
+	        border-radius: 50px;
+	        width: 200px;
+	        height: 40px;
+	        margin: 3px;
+	        
+	
+	    }
+	    .button{
+	        border: solid 2px #1B4F30;
+	        border-radius: 50px;
+	        background-color: #1B4F30;
+	        color: #F8F5EF;
+	        width: 100px;
+	        height: 40px;
+	     
+	
+	    }
+	    label{
+	        margin-left: 20px;
+	        font-size: 18px;
+	        font-weight: 400;
+	
+	    }
+	    .card>img{
+	        width: 300px; /* Set a fixed width for the image */
+	        height: 250px; /* Set a fixed height for the image */
+	        object-fit: cover; /* Crop image to fit without distortion */
+	        border: 3px solid black; /* Add a black border to the image */
+	        box-sizing: border-box;
+   	    }
+	    .job-card>img{
+	        width: 300px;
+	        height: 200px;
+	    }
+	    .card{
+	        display: flex;
+	        padding: 5px;
+	        width: 70%;
+	    }
+	    .card-container{
+	        margin: 20px auto; /* Centers the container horizontally */
+		    display: flex;
+		    flex-wrap: wrap;
+		    justify-content: center; /* Centers cards within the container if there's extra space */
+		    max-width: 1200px; /* Set a max-width for the card container */
+		    padding: 0 20px;	        
+	    }
+	    .card-info{
+	        margin: 0px ;
+	        border-top:3px solid black;
+	        border-right:3px solid black;
+	        border-bottom:3px solid black;
+	        background-color:white;
+	    }
+	    .card>.card-info{
+	        width: 70%;
+	    }
+	    .card-title{
+	        color: #F8F5EF;
+	        background-color: #1B4F30;
+	        margin: 0px;
+	        font-size: 20px;
+	        padding: 8px 15px;
+	    }
+	    .job-card{
+	        display: flex;
+	        padding: 10px;
+	        width: 45%;
+	    }
+	    .job-container{
+	        display: flex;
+	        flex-wrap: wrap;
+	    }
+	    
+	     /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #A0C878;
+            color: black;
+            width: 100%;
+            max-width: auto;
+            box-sizing: border-box;
+            margin-bottom: 0px;
+            border-top-left-radius: 0px;
+            border-top-right-radius: 0px;
+            margin-top:20px;
+        }
+
+        footer p1 {
+            margin: 0;
+            font-size: 1.0em;
+        }
+        
+        h1 {
+			text-align: center;
+			font-size: 50px;
+			margin-bottom: 50px;
+			
+		}
+
+
+    
+    
+    
+    
+    
+    
+    
+    </style>
+</head>
+<body>
+    <header>
+    	<nav class="navbar">
+            <div class="logo" style="margin-left: -120px">
+                <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">
+            </div>
+            <div class="logo-name" style="margin-left: -430px">
+                Study Bloom
+            </div>
+            <ul class="nav-links">
+                <li><a href="HomePage.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Membership <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="LoginPage.html">Member Home</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="UpcomingEvents.html">Upcoming Events</a>
+                        <a href="ResourcesLibrary.html" target="_parent">Resource Library</a>
+                        <a href="Job&Intership.html">Job & Internship Opportunity</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Contact <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="ContactUs.html">Contact Us</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">About <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="AboutUs.html">About Us</a>
+                        <a href="ProjectShowcase.html">Project Showcase</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        
+               
+
+    </header>
+    
+    
+    <h1>Workshop & Tutorials</h1>
+
+    <form class="Workshop" action="#">
+        <input type="text" class="search" placeholder="Search by title">
+
+        <label for="category">Filter by Category:</label>
+        <select name="category" id="category">
+            <option value="all">All Topics</option>
+            <option value="webdev">Web Development</option>
+            <option value="design">Design</option>
+            <option value="project">Project Management</option>
+        </select>
+
+        <label for="type">Filter by Type:</label>
+        <select name="type" id="type">
+            <option value="all">All Types</option>
+            <option value="lec">Lecture</option>
+            <option value="tut">Tutorial</option>
+        </select>
+
+        <input class="button" type="submit" value="Search">
+    </form>
+
+    <div class="card-container">
+        <div class="card" data-category="webdev" data-type="tut">
+            <img style="border: 3px solid black;" src="data:image/png;base64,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" alt="">
+            <div class="card-info">
+                <h3 class="card-title">Intro to HTML & CSS</h3>
+                <p class="card-category">Category: Web Development</p>
+                <p class="card-type">Type: Tutorial</p>
+                <p class="card-description">
+                Learn the basics of web structure and styling using HTML and CSS with hands-on examples and exercises.
+                </p>
+            </div>
+            
+        </div>
+
+        <div class="card" data-category="project" data-type="lec">
+            <img style="border: 3px solid black;"src="https://www.projectengineer.net/wp-content/uploads/2015/09/process-groups-planning.png" alt="">
+            <div class="card-info">
+                <h3 class="card-title">Project Planning Workshop</h3>
+                <p class="card-category">Category: Project Management</p>
+                <p class="card-type">Type: Lecture</p>
+                <p class="card-description">
+                Understand how to manage tasks, milestones, and timelines effectively for your academic or personal projects.
+                </p>
+            </div>
+            
+        </div>
+        <div class="card" data-category="webdev" data-type="tut">
+        <img style="border: 3px solid black;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKup-vnbASM_l3P9R_SQOKljxGNtQRS620eg&s" alt="Workshop Image">
+        <div class="card-info">
+            <h3 class="card-title">Responsive Web Design</h3>
+            <p class="card-category">Category: Web Development</p>
+            <p class="card-type">Type: Tutorial</p>
+            <p class="card-description">
+            Learn how to build websites that adapt seamlessly across devices using flexible layouts, grids, and media queries.
+            </p>
+        </div>
+        </div>
+
+        <div class="card" data-category="design" data-type="lec">
+        <img style="border: 3px solid black;" src="https://www.datocms-assets.com/14946/1720769538-future-and-scope-of-uiux-design.webp?auto=format&fit=max&w=864" alt="Workshop Image">
+        <div class="card-info">
+            <h3 class="card-title">Intro to UI/UX Principles</h3>
+            <p class="card-category">Category: Design</p>
+            <p class="card-type">Type: Lecture</p>
+            <p class="card-description">
+            Explore the fundamentals of user interface and user experience design, including layout, color, and accessibility basics.
+            </p>
+        </div>
+        </div>
+    </div>
+    
+    
+    <footer>
+    	<section class="footer">
+            <p1>&copy; Study Bloom</p1>
+        </section>
+
+    </footer>
+
+   <script src="script.js"></script>
+
+
+
+
+
+
+    
+
+</body>
+</html>

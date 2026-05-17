@@ -1,0 +1,836 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+	<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+	<title>Event Participate</title>
+	<style>
+		body {
+            margin: 0;
+            font-family: Arial, sans-serif; /* Or 'Times New Roman' for a more traditional look like the example */
+            background-color: #FAF6E9; /* Light background for the main content area */
+            color: #333;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+		
+		header {
+            background-color: #A0C878;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+                    
+        }
+
+        .logo {
+        	
+        	display: flex;
+        	text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px; 
+            bottom: 0px; 
+            width: 50px; 
+            height: 50px;
+            
+        }
+        .logo img {
+	  		height: 40px;
+	  
+	  	}
+	                   
+	    	        
+		.logo-name {
+		        display: flex;
+		        text-margin: auto;
+		        font-size: 28px;
+		        font-weight: bold;
+		        color: #334D3D;
+		        top: 0px; 
+		        bottom: 0px; 
+		        white-space:no-wrap;
+		        line-height:1;            
+	    	}
+	        
+	        	        
+	        .nav-links {
+	            list-style: none;
+	            margin: 0px;
+	            padding: 0px;
+	            display: flex;
+	            
+	        }
+	
+	        .nav-links li {
+	            margin-left: 30px;
+	            position: relative; /* For dropdowns */
+	        }
+	
+	        .nav-links a {
+	            text-decoration: none;
+	            color: black;
+	            font-weight: bold;
+	            padding: 10px 0;
+	            transition: color 0.3s ease;
+	            display: flex;
+	            align-items: center;
+	        }
+	
+	        .nav-links a:hover {
+	            color: red; /* Example hover color */
+	        }
+	
+	        .dropdown .arrow {
+	            font-size: 10px;
+	            margin-left: 5px;
+	        }
+	
+	        .dropdown-content {
+	            display: none;
+	            position: absolute;
+	            background-color: #f9f9f9;
+	            min-width: 160px;
+	            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+	            z-index: 1;
+	            top: 100%; /* Position below the parent link */
+	            left: 0;
+	             
+	        }
+	
+	        .dropdown-content a {
+	            color: black;
+	            padding: 12px 16px;
+	            text-decoration: none;
+	            display: block;
+	            text-align: left;
+	        }
+	
+	        .dropdown-content a:hover {
+	            background-color: #ddd;
+	        }
+	
+	        .dropdown:hover .dropdown-content {
+	            display: block;
+	        }
+	        
+	        /* Main */
+	        
+	        main {
+			    flex-grow: 1;
+			    max-width: 1200px; /* Wider main content area */
+			    margin: 30px auto;
+			    padding: 0 20px;
+			    background-color: #fff;
+			    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+			    border-radius: 8px;
+			    padding-bottom: 30px;
+			}
+			
+			/* --- Event Participate Section --- */
+			.event-participate-section h1 {
+			    text-align: center;
+			    padding: 0px 0 20px;
+			    border-bottom: 1px solid #eee;
+			    margin-bottom: 10px;
+			}
+			
+			/* New: Main container for image and overlaid content */
+			.main-event-display {
+			    position: relative; /* Establish positioning context for absolute children */
+			    margin-bottom: 70px; /* Make space for the timer to overlap */
+			}
+			
+			.event-image-area {
+			    position: relative;
+			    margin-top: 0px; /* For absolute positioning of description and image navigation */
+			    width: 100%;
+			    overflow: hidden; /* Ensures image doesn't overflow */
+			    border-radius: 8px; /* Match main container styling */
+			    background-color: #e0e0e0; /* Fallback/placeholder background */
+			    display: flex; /* For centering the image if it's smaller */
+			    justify-content: center;
+			    align-items: center;
+			    min-height: 400px; /* Minimum height for the image area */
+			}
+			
+			.event-main-img {
+			    width: 100%;
+			    height: 100%; /* Fill the container */
+			    object-fit: cover; /* Cover the area, cropping if necessary */
+			    display: block; /* Remove extra space below image */
+			    position: absolute; /* Position to fill event-image-area */
+			    top: 0;
+			    left: 0;
+			    z-index: 1; /* Place image behind description and timer */
+			}
+			
+			
+			.image-navigation {
+			    position: absolute;
+			    bottom: 10px;
+			    right: 10px;
+			    background-color: rgba(0,0,0,0.5);
+			    color: white;
+			    padding: 5px 10px;
+			    border-radius: 3px;
+			    font-size: 0.9em;
+			    z-index: 3; /* Above image and description */
+			}
+			
+			/* Description overlaid on the image */
+			.event-description-overlay {
+			    position: absolute;
+			    top: 50%; /* Center vertically */
+			    left: 50%; /* Center horizontally */
+			    transform: translate(-50%, -50%); /* Adjust for perfect centering */
+			    background-color: rgba(255, 255, 255, 0.85); /* Semi-transparent white background */
+			    padding: 25px;
+			    border-radius: 8px;
+			    text-align: center;
+			    max-width: 60%; /* Limit width of description box */
+			    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+			    z-index: 2; /* In front of the image, behind the timer if it overlaps this area */
+			}
+			
+			.event-description-overlay h2 {
+			    margin-bottom: 10px;
+			    font-size: 1.6em;
+			    color: #333;
+			}
+			
+			.event-description-overlay p {
+			    font-size: 1.1em;
+			    color: #555;
+			}
+			
+			
+			/* Timer Section Positioning */
+			.timer-wrapper {
+			    position: absolute; /* Position relative to .main-event-display */
+			    width: 100%;
+			    bottom: -80px; /* Adjust this value to control how much it overlaps the image */
+			    left: 0;
+			    display: flex;
+			    justify-content: center; /* Center the timer box */
+			    z-index: 4; /* Ensure timer is on top of everything */
+			}
+			
+			.event-timer-section {
+			    width: fit-content; /* Make the timer box only as wide as its content */
+			    background-color: #f0f0f0; /* Original background */
+			    padding: 5px 40px; /* More padding for a bolder look */
+			    border-radius: 8px;
+			    border: 1px solid #ddd;
+			    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Add a subtle shadow */
+			    text-align: center;
+			}
+			
+			.timer-title {
+			    font-size: 1.1em;
+			    font-weight: 600;
+			    color: black;
+			    margin-bottom: 15px;
+			}
+			
+			.countdown-timer {
+			    display: flex;
+			    justify-content: center;
+			    gap: 15px;
+			    font-size: 2.5em;
+			    font-weight: bold;
+			    color: #333;
+			}
+			
+			.timer-segment {
+			    display: flex;
+			    flex-direction: column;
+			    align-items: center;
+			}
+			
+			.timer-label {
+			    font-size: 0.4em;
+			    font-weight: normal;
+			    color: #777;
+			    margin-top: 5px;
+			}
+			
+			.timer-value {
+			    display: inline-block;
+			}
+			
+			
+			/* --- Participation Form Section --- */
+			.participation-form-section {
+			    background-color: #f9f9f9;
+			    padding: 30px; /* Adjust padding as desired, e.g., 30px as in the previous example */
+			    border-radius: 8px;
+			    border: 1px solid #eee;
+			    margin-top: 100px;
+			    max-width: 1200px; /* Set a max-width for the form container to control its size */
+			    margin-left: auto; /* Center the form horizontally */
+			    margin-right: auto; /* Center the form horizontally */
+			}
+			
+			.participation-form-section .form-row {
+			    display: flex;
+			    gap: 30px; /* Spacing between form groups */
+			    margin-bottom: 20px;
+			    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+			}
+			
+			.participation-form-section .form-group {
+			    flex: 1; /* This makes each form-group take an equal share of the available space */
+			    /* REMOVED: min-width: 250px; -- This was causing wrapping issues for 3 columns */
+			    display: flex;
+			    flex-direction: column;
+			}
+			
+			.participation-form-section label {
+			    margin-bottom: 8px;
+			    font-weight: 600;
+			    color: #555;
+			    /* Added for consistent sizing of label area */
+			    height: 1em; /* Roughly the height of text content */
+			    line-height: 1; /* Prevents extra line height pushing down */
+			    display: block; /* Ensures margin-bottom works consistently */
+			}
+			
+			.participation-form-section input[type=text],
+			.participation-form-section select {
+			    padding: 10px;
+			    border: 1px solid #ccc;
+			    border-radius: 5px;
+			    font-family: Arial, sans-serif; /* Ensure consistent font */
+			    font-size: 1em;
+			    width: 100%;
+			    box-sizing: border-box; /* Include padding and border in element's total width/height */
+			    height: 38px; /* Set a consistent height for input fields */
+			}
+			
+			/* Style for the select dropdown arrow */
+			.participation-form-section select {
+			    appearance: none; /* Remove default select arrow */
+			    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2C114.7L146.2%2C255.5L5.4%2C114.7c-4.4-4.4-4.4-11.5%2C0-15.9l8.9-8.9c4.4-4.4%2C11.5-4.4%2C15.9%2C0L146.2%2C208.7l115.9-115.9c4.4-4.4%2C11.5-4.4%2C15.9%2C0l8.9%2C8.9C291.4%2C103.2%2C291.4%2C110.3%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+			    background-repeat: no-repeat;
+			    background-position: right 10px center;
+			    background-size: 12px;
+			    padding-right: 30px; /* Make space for the custom arrow */
+			}
+			
+			
+			/* NEW: Styles specifically for the button's container */
+			.participate-button-group {
+			    /* Ensures this group behaves like other form-groups in the flex row */
+			    display: flex;
+			    flex-direction: column;
+			    justify-content: flex-end; /* Aligns the button to the bottom of the group */
+			    flex: 1; /* Ensures it takes equal space in the row */
+			    min-width: 120px; /* Give the button column a reasonable minimum width */
+			}
+			
+			/* NEW: Style for the hidden label in the button's group */
+			.participate-button-group label {
+			    visibility: hidden; /* Makes the label invisible but keeps its space */
+			    margin-bottom: 8px; /* Matches other labels' margin */
+			    height: 1em; /* Ensures it occupies the same vertical space as other labels */
+			    line-height: 1; /* Collapse line height */
+			}
+			
+			/* Updated style for the participate button */
+			.participate-button {
+			    background-color: #007bff;
+			    color: white;
+			    padding: 10px 25px; /* Adjusted padding to help match input field height */
+			    border: none;
+			    border-radius: 5px;
+			    cursor: pointer;
+			    font-size: 1.1em;
+			    font-weight: 600;
+			    transition: background-color 0.3s ease;
+			    width: 100%; /* Make the button fill its container */
+			    margin: 0; /* Remove previous auto margins */
+			    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+			    height: 38px; /* Set a fixed height to align with input fields */
+			}
+			
+			.participate-button:hover {
+			    background-color: #0056b3;
+			}			
+			
+			/* --- Upcoming Events Section --- */
+			.upcoming-events-section {
+			    margin-top: 50px;
+			    padding-top: 30px;
+			    border-top: 1px solid #eee;
+			}
+			
+			.upcoming-events-section h2 {
+			    text-align: center;
+			    margin-bottom: 30px;
+			    font-size: 1.8em;
+			}
+			.upcoming-carousel {
+			    /* ... existing styles ... */
+			    padding: 20px; /* This padding applies to the white box itself, around the content */
+			    margin-bottom: 0; /* Ensure no bottom margin on the overall carousel container */
+			}
+			
+			/* THIS IS THE KEY CONTAINER FOR IMAGE HEIGHT */
+			.carousel-content {
+			    display: flex;
+			    justify-content: center;
+			    align-items: center;
+			    width: 100%; /* Ensure it spans the full width within its parent */
+			    overflow: hidden; /* Essential for clipping any overflow */
+			
+			    /* Force a specific height for the entire image display area */
+			    height: 450px; /* Adjust this value to your desired height for the image box */
+			    /* If you want it to be responsive, you might use aspect-ratio, but for a fixed "fit", height in px is direct. */
+			
+			    margin-bottom: 0; /* Ensure no margin below carousel content */
+			    margin-top: 0; /* Ensure no margin above carousel content */
+			    padding: 0; /* Ensure no padding within carousel content */
+			}
+			
+			.carousel-item {
+			    /* This item should always fill its parent (.carousel-content) */
+			    width: 100%;
+			    height: 100%; /* Takes height from .carousel-content */
+			    margin: 0;
+			    padding: 0;
+			    display: flex; /* Helps center the img if it's smaller */
+			    justify-content: center;
+			    align-items: center;
+			    overflow: hidden; /* Clips anything outside of this item */
+			}
+			
+			.carousel-item img.image-placeholder {
+			    width: 100%; /* Fills the width of .carousel-item */
+			    height: 100%; /* Fills the height of .carousel-item */
+			    object-fit: cover; /* STRETCHES/CROPS to cover the box, maintaining aspect ratio */
+			    display: block; /* Removes any default inline-block spacing */
+			    margin: 0; /* No margin on the image itself */
+			    padding: 0; /* No padding on the image itself */
+			    border-radius: 5px; /* Keeps rounded corners */
+			}
+			
+			.carousel-navigation {
+			    display: flex;
+			    justify-content: space-between;
+			    align-items: center;
+			    margin-top: 0px;
+			    font-size: 0.9em;
+			    color: #666;
+			}
+			
+			.carousel-navigation .dots {
+			    display: flex;
+			    gap: 8px;
+			}
+			
+			.carousel-navigation .dot {
+			    width: 10px;
+			    height: 10px;
+			    background-color: #ccc;
+			    border-radius: 50%;
+			    cursor: pointer;
+			    transition: background-color 0.3s ease;
+			}
+			
+			.carousel-navigation .dot.active {
+			    background-color: #007bff;
+			}
+			
+				        
+	                
+			.footer {
+	            text-align: center;
+	            padding: 20px;
+	            background-color: #A0C878;
+	            color: black;
+	            width: 100%;
+	            max-width: auto;
+	            box-sizing: border-box;  
+	            margin-bottom: 0px;
+	            border-top-left-radius: 0px; 
+	            border-top-right-radius: 0px;
+	        }
+	
+	        footer p {
+	            margin: 0;
+	            font-size: 1.0em;
+	        }
+	        
+	        
+	        
+		</style>
+	        
+
+
+</head>
+
+<body>
+	<header>
+	    <nav class="navbar">
+	        <div class="logo" style="margin-left: -120px">
+	            <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">   
+	        </div>
+	        <div class="logo-name" style="margin-left: -350px">
+	            Study Bloom
+	        </div>
+	        <ul class="nav-links">
+	            <li><a href="HomePage.html">Home</a></li>
+	            <li class="dropdown">
+	                <a href="#">Membership <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="Membership homepage.html">Member Home</a>
+	                    <a href="merchandise.html">Merchandise</a>
+	                    <a href="Forum.html">Forum</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="UpcomingEvents.html">Upcoming Events</a>
+                        <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                        <a href="ResourcesLibrary.html" target="_parent">Resource Library</a>
+                        <a href="Job&Intership.html">Job & Internship Opportunity</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">Contact <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="FAQ.html">FAQ</a>
+	                    <a href="ContactUs.html">Contact Us</a>
+	                </div>
+	            </li>
+	            <li class="dropdown">
+	                <a href="#">About <span class="arrow">&#9662;</span></a>
+	                <div class="dropdown-content">
+	                    <a href="AboutUs.html">About Us</a>
+	                    <a href="ProjectShowcase.html">Project Showcase</a>
+	                </div>
+	            </li>
+	         	<li> 
+	         		<div class="logo">
+	         			<a href="UserProfile.html">
+	            			<img src="MPP.png" alt="User Profile" style="top: 0px; bottom: 0px; width: auto; height: auto; border-radius: 100%">   
+	        			</a>
+	        		</div>
+	        	</li>
+	        </ul>
+	    </nav>
+	</header>
+	
+	<main>
+		<section class="event-participate-section">
+            <h1 style="font-size:50px">Event Participate</h1>
+
+            <div class="main-event-display">
+                <div class="event-image-area">
+                    <img id="mainEventImg" src="image_2c3e12.jpg" alt="Event Banner" class="event-main-img">
+                    <div class="image-navigation">
+                        <span>1/3</span>                     
+					</div>
+				</div>
+
+			
+	
+
+                <div class="timer-wrapper">
+                    <div class="event-timer-section">
+                        <p class="timer-title">Upcoming event countdown</p>
+                        <div class="countdown-timer" id="countdown">
+                            <div class="timer-segment">
+                                <span class="timer-value" id="days">00</span>
+                                <span class="timer-label">Days</span>
+                            </div>
+                            <div class="timer-segment">
+                                <span class="timer-value">:</span>
+                            </div>
+                            <div class="timer-segment">
+                                <span class="timer-value" id="hours">00</span>
+                                <span class="timer-label">Hours</span>
+                            </div>
+                            <div class="timer-segment">
+                                <span class="timer-value">:</span>
+                            </div>
+                            <div class="timer-segment">
+                                <span class="timer-value" id="minutes">00</span>
+                                <span class="timer-label">Minutes</span>
+                            </div>
+                            <div class="timer-segment">
+                                <span class="timer-value">:</span>
+                            </div>
+                            <div class="timer-segment">
+                                <span class="timer-value" id="seconds">00</span>
+                                <span class="timer-label">Seconds</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+		<section class="participation-form-section">
+		    <div class="form-row">
+		        <div class="form-group">
+		            <label for="username">Username:</label>
+		            <input type="text" id="username" placeholder="(text)">
+		        </div>
+		        <div class="form-group">
+		            <label for="event">Event:</label>
+		            <select id="event">
+		                <option value="">(text)</option>
+		                <option value="event1">Math Competition Event</option>
+		                <option value="event1">Coding Championship Event</option>
+		                <option value="event1">Design World Championship Event</option>
+		            </select>
+		        </div>
+		    </div>
+		    <div class="form-row">
+		        <div class="form-group">
+		            <label for="name">Name:</label>
+		            <input type="text" id="name" placeholder="(text)">
+		        </div>
+		        <div class="form-group">
+		            <label for="student">Student (Course):</label>
+		            <input type="text" id="student" placeholder="(text)">
+		        </div>
+		        <div class="form-group participate-button-group">
+		            <label>&nbsp;</label> <button type="submit" class="participate-button" id="participateButton">Participate</button>
+		        </div>
+		    </div>
+		    <div id="participationMessage" style="text-align: center; margin-top: 20px; font-weight: bold; color: green; display: none;"></div>
+		</section>   
+		
+		<section class="upcoming-events-section">
+			<h2 style="font-size:50px">Upcoming Events</h2>
+		    <div class="upcoming-carousel">
+		        <div class="carousel-content">
+		            <div class="carousel-item">
+		                <img id="upcomingEventImage" src="" alt="Upcoming Event Image" class="image-placeholder">
+		            </div>
+		        </div>
+		        <div class="carousel-navigation">
+		            </div>
+		    </div>
+		</section>     
+                
+        </main>
+	
+	
+	
+	
+	<footer>
+            <section class="footer">
+                <p>&copy; Study Bloom</p>
+            </section>
+	</footer>
+	
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+	        const countdownElement = document.getElementById('countdown');
+			if (countdownElement) {
+			    // Set the target date to September 9, 2025, at 00:00:00 (midnight)
+			    // Month is 0-indexed (8 for September)
+			    const countdownDate = new Date(2025, 8, 9, 0, 0, 0); // Year, Month (0-11), Day, Hour, Minute, Second
+			
+			    // We no longer need localStorage for a fixed date, but you can keep it if you want
+			    // the timer to persist even if the user manually sets their system clock back etc.
+			    // For a fixed event, it's usually best to hardcode the date.
+			    // If you want it to persist correctly across sessions for *this specific event*,
+			    // you could still use localStorage to store the 'countdownDate.toISOString()'
+			    // and only update if the stored date is different or invalid.
+			    // However, for a fixed "target date," simply defining it is enough.
+			
+			    const updateCountdown = () => {
+			        const now = new Date().getTime();
+			        const distance = countdownDate.getTime() - now;
+			
+			        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+			        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+			        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+			        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+			
+			        document.getElementById("days").textContent = String(days).padStart(2, '0');
+			        document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+			        document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+			        document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+			
+			        if (distance < 0) {
+			            clearInterval(countdownInterval);
+			            countdownElement.innerHTML = "<div class='timer-segment'><span class='timer-value'>Event Ended</span></div>";
+			            // Optional: You can remove the localStorage.removeItem(countdownKey); if it's a fixed date
+			        }
+			    };
+			    const countdownInterval = setInterval(updateCountdown, 1000);
+			    updateCountdown(); // Call once immediately to avoid delay
+			}	
+				        // --- Image Gallery Auto Change (for the main event image) ---
+				        const mainEventImg = document.getElementById('mainEventImg');
+				        const imageNavigationSpan = document.querySelector('.event-image-area .image-navigation span');
+				
+				        const mainEventImages = [
+				            "bdh1.png", // Replace with your actual image paths
+				            "bdh2.png",
+				            
+				        ];
+				        let currentMainImageIndex = 0;
+				
+				        function changeMainEventImage() {
+				            if (mainEventImg && mainEventImages.length > 0) {
+				                mainEventImg.src = mainEventImages[currentMainImageIndex];
+				                if (imageNavigationSpan) {
+				                    imageNavigationSpan.textContent = `${currentMainImageIndex + 1}/${mainEventImages.length}`;
+				                }
+				                currentMainImageIndex = (currentMainImageIndex + 1) % mainEventImages.length;
+				            }
+				        }
+	
+	        if (mainEventImages.length > 1) {
+	            setInterval(changeMainEventImage, 5000);
+	        }
+	        changeMainEventImage();
+	
+	        // --- Upcoming Events Carousel Functionality ---
+	        const carouselContent = document.querySelector('.upcoming-carousel .carousel-content');
+		    // Select the img element directly using its ID
+		    const upcomingEventImage = document.getElementById('upcomingEventImage'); // This now correctly points to the <img>
+		    const dots = document.querySelectorAll('.upcoming-carousel .dot');
+		    const carouselNavigationSpan = document.querySelector('.upcoming-carousel .carousel-navigation span');
+		
+		    const upcomingEventImagesArray = [
+		        "EP1.png", 
+		        "EP2.png",
+		        "EP3.png",
+		        "EP4.png",
+		    ];
+		    let currentCarouselIndex = 0;
+		
+		    const updateCarousel = (index) => {
+		        dots.forEach((dot, i) => {
+		            if (i === index) {
+		                dot.classList.add('active');
+		            } else {
+		                dot.classList.remove('active');
+		            }
+		        });
+		
+		        if (carouselNavigationSpan) {
+		            carouselNavigationSpan.textContent = `${index + 1}/${upcomingEventImagesArray.length}`;
+		        }
+		
+		        // Update the src of the img element
+		        if (upcomingEventImage && upcomingEventImagesArray.length > 0) {
+		            upcomingEventImage.src = upcomingEventImagesArray[index];
+		        }
+		    };
+		
+		    const nextCarouselSlide = () => {
+		        currentCarouselIndex = (currentCarouselIndex + 1) % upcomingEventImagesArray.length;
+		        updateCarousel(currentCarouselIndex);
+		    };
+		
+		    dots.forEach((dot, index) => {
+		        dot.addEventListener('click', () => {
+		            currentCarouselIndex = index;
+		            updateCarousel(currentCarouselIndex);
+		            resetCarouselInterval();
+		        });
+		    });
+		
+		    let carouselInterval;
+		    const startCarouselInterval = () => {
+		        if (upcomingEventImagesArray.length > 1) {
+		            carouselInterval = setInterval(nextCarouselSlide, 5000);
+		        }
+		    };
+		
+		    const resetCarouselInterval = () => {
+		        clearInterval(carouselInterval);
+		        startCarouselInterval();
+		    };
+		
+		    // Initialize the carousel
+		    updateCarousel(currentCarouselIndex);
+		    startCarouselInterval();
+	
+	        // --- General Navigation Dropdown (Keep as is) ---
+	        const dropdownToggles = document.querySelectorAll('.dropdown > a');
+	        dropdownToggles.forEach(toggle => {
+	            toggle.addEventListener('click', (e) => {
+	                if (e.target.parentNode.classList.contains('dropdown')) {
+	                    e.preventDefault();
+	                    e.target.parentNode.classList.toggle('active-dropdown');
+	                }
+	            });
+	        });
+	
+	        document.addEventListener('click', (e) => {
+	            if (!e.target.closest('.dropdown')) {
+	                document.querySelectorAll('.dropdown').forEach(dropdown => {
+	                    dropdown.classList.remove('active-dropdown');
+	                });
+	            }
+	        });
+	
+	        // --- Participation Form Message (Corrected location) ---
+	        const participateButton = document.getElementById('participateButton');
+	        const participationMessage = document.getElementById('participationMessage');
+	
+	        if (participateButton && participationMessage) {
+	            participateButton.addEventListener('click', (event) => {
+	                event.preventDefault(); // Prevent default form submission
+	
+	                const username = document.getElementById('username').value;
+	                const eventSelect = document.getElementById('event').value;
+	                const name = document.getElementById('name').value;
+	                const studentStatus = document.getElementById('student').value;
+	
+	                if (username && eventSelect && name && studentStatus) {
+	                    participationMessage.textContent = 'Successfully participated in the event!';
+	                    participationMessage.style.color = 'green';
+	                    participationMessage.style.display = 'block';
+	
+	                    // Clear form fields
+	                    document.getElementById('username').value = '';
+	                    document.getElementById('event').value = '';
+	                    document.getElementById('name').value = '';
+	                    document.getElementById('student').value = '';
+	
+	                    setTimeout(() => {
+	                        participationMessage.style.display = 'none';
+	                    }, 5000);
+	                } else {
+	                    participationMessage.textContent = 'Please fill in all fields before participating.';
+	                    participationMessage.style.color = 'red';
+	                    participationMessage.style.display = 'block';
+	
+	                    setTimeout(() => {
+	                        participationMessage.style.display = 'none';
+	                    }, 5000);
+	                }
+	            });
+	        }
+	    });
+	</script>
+	
+	
+
+
+</body>
+
+</html>

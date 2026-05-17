@@ -1,0 +1,659 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Bloom</title>
+    <style>
+        /* Basic Reset & Body Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif; /* Or 'Times New Roman' for a more traditional look like the example */
+            background-color: #f4f4f4; /* Light background for the main content area */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;      
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #A0C878;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+        	text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px; 
+            bottom: 0px; 
+            width: 50px; 
+            height: 50px;
+        }
+        
+        .logo img {
+            display: flex;
+        	text-margin: auto;
+            font-size: 24px;
+            font-weight: bold;
+            color: Black;
+            top: 0px; 
+            bottom: 0px; 
+            width: 50px; 
+            height: 50px;
+            margin-right:1000px;
+        }
+
+        .logo-name {
+            display: flex;
+        	text-margin: auto;
+            font-size: 28px;
+            font-weight: bold;
+            color: #334D3D;
+            top: 0px; 
+            bottom: 0px; 
+            white-space:no-wrap;
+            line-height:1;
+            margin-right:320px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative; /* For dropdowns */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a:hover {
+            color: red; /* Example hover color */
+        }
+
+        .dropdown .arrow {
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        /* Dropdown content for navigation - these are hover based */
+        .nav-links .dropdown-content { /* Added .nav-links for specificity */
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 100; /* Ensure it's above other content */
+            top: 100%; /* Position below the parent link */
+            left: 0;
+        }
+
+        .nav-links .dropdown-content a { /* Added .nav-links for specificity */
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .nav-links .dropdown-content a:hover { /* Added .nav-links for specificity */
+            background-color: #ddd;
+            color: red;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content { /* IMPORTANT FIX: Added .nav-links for specificity */
+            display: block;
+        }
+
+        /* Main Content Area */
+        .resource-library-container {
+            background-color: #FAF6E9;
+            padding: 0px;
+            border-radius: 8px;
+            margin-top:0px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: auto; /* Set a max-width for the main content */
+            width: 100%;
+            margin: auto; /* Center the container and add vertical margin */
+            flex-grow: 1; /* Allow container to grow and fill available space */
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 50px;
+            font-size:50px;
+        }
+
+        .search-filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid black; 
+            margin:20px;
+            padding:10px;
+        }
+
+        .search-bar {
+            display: flex;
+            flex-grow: 1;
+            max-width: 1050px;
+            font-size:18px; /* Adjust as needed */
+            /* Removed border, overflow, align: left here */
+        }
+
+        .search-bar input {
+            border: 1px solid #ccc; /* Moved border to input */
+            padding: 10px 15px;
+            outline: none;
+            flex-grow: 1;
+            font-size: 16px;
+            border-radius: 20px;
+            text-align:left;
+        }
+
+        
+        /* Filter Dropdowns Styling (these are click-based, controlled by JS) */
+        .filter-dropdowns {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap; /* Allow dropdowns to wrap on small screens */
+            justify-content: center;
+        }
+
+        .filter-dropdowns .dropdown { /* More specific for filter dropdowns */
+            position: relative; /* Needed for absolute positioning of dropdown-content */
+            display: inline-block; /* Allows dropdowns to sit side-by-side */
+        }
+
+        .filter-dropdowns .dropdown .dropbtn { /* Specificity for filter dropdowns buttons */
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-dropdowns .dropdown-content { /* Specificity for filter dropdown content */
+            display: none; /* THIS IS KEY: It's hidden by default */
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1; /* Ensures it appears above other content */
+            border-radius: 5px;
+            margin-top: 5px; /* Space below the button */
+            left: 0; /* Align to the left of the button */
+        }
+
+        .filter-dropdowns .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #eee; /* Optional: for separators */
+        }
+
+        .filter-dropdowns .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .filter-dropdowns .dropdown-content a:hover {
+            background-color: #ddd;
+            color: red;
+        }
+
+        /* Class added by JavaScript to show the dropdown content */
+        .filter-dropdowns .dropdown-content.show {
+            display: block; /* THIS IS KEY: Makes it visible when JS adds this class */
+        }
+
+        .search-button { /* This is for the "Search" button next to filters */
+            background-color: #007bff;
+            color: white;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-button:hover {
+            background-color: #0056b3;
+        }
+        
+        /* Resource List Styling */
+        .resource-list-container {
+            width: auto; /* Changed from auto to 100% within its max-width parent */
+            min-width: auto; /* No max-width here, let parent .resource-library-container control it */
+            background-color: #fff;
+            border: 2px solid black;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-left:20px;
+            margin-right:20px;
+            
+        }
+        
+        .resource-item {
+            display: flex;
+            padding: 0px; /* Keep padding 0 here to control space inside */
+            border-bottom: 2px solid black;
+            align-items: center; /* Vertically align items in the row */
+        }
+        
+        .resource-item:last-child {
+            border-bottom: none; /* No border for the last item */
+        }
+        
+        .resource-image {
+            flex-shrink: 0; /* Prevent image from shrinking */
+            width: auto; /* Fixed width for the image container */
+            height: auto; /* Fixed height for the image container */
+            margin-right: 0px;
+            margin-top: 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            border-right: 2px solid black;
+            overflow: hidden; /* Hide overflowing parts of the image */
+        }
+        
+        .resource-image img {
+            max-width: 100%; /* Image should fill its container */
+            max-height: 100%; /* Image should fill its container */
+            display: block; /* Remove extra space below image */
+            object-fit: cover; /* Crop image to cover the area, maintaining aspect ratio */
+        }
+        
+        .resource-details {
+            flex-grow: 1; /* Allow details to take remaining space */
+            padding: 0px;
+            margin-left:30px; /* Add padding inside the details section */
+        }
+        
+        .resource-title {
+            font-size: 32px;
+            margin-top: 0px;
+			
+            padding-top:0px;
+            margin-bottom: 20px; /* Reduced margin to bring elements closer */
+            color: black;
+            text-decoration: underline;
+        }
+        
+        .resource-description {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 20px; /* Reduced margin */
+            line-height: 1.4;
+         
+        }
+        
+        .download-button {
+            background-color: #007bff; /* Example blue color */
+            color: white;
+            padding: 10px 20px; /* Adjusted padding for better look */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em; /* Adjusted font size */
+            transition: background-color 0.3s ease;
+        }
+        
+        .download-button:hover {
+            background-color: #0056b3;
+        }
+
+        .load-more-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size:18px;
+            color:#84AE92;
+            
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #A0C878;
+            color: black;
+            width: 100%;
+            box-sizing: border-box; /* Include padding in width */
+            margin-top: auto; /* Push footer to the bottom */
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1.0em;
+        }
+
+    </style>
+</head>
+
+<body>
+<header>
+        <nav class="navbar">
+            <div class="logo" style="margin-left: -120px">
+            <img src="logo.png" alt="Study Bloom" style="top: 0px; bottom: 0px; width: auto; height: auto;">   
+            </div>
+           	<div class="logo-name" style="margin-left: -110px">
+            Study Bloom
+            </div>
+            <ul class="nav-links">
+                <li><a href="HomePage.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Membership <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="LoginPage.html">Member Home</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Resource & Knowledge <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="UpcomingEvents.html">Upcoming Events</a>
+                        <a href="Workshop&Tutorials.html">Workshop & Tutorials</a>
+                        <a href="Job&Intership.html">Job & Internship Opportunity</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                <a href="#">Contact <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="ContactUs.html">Contact Us</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                <a href="#">About <span class="arrow">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="AboutUs.html">About Us</a>
+                        <a href="ProjectShowcase.html">Project Showcase</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    
+    <div class="resource-library-container">
+        <h1>Resource Library</h1>
+
+        <div class="search-filter-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="🔍"> </div>
+            <div class="filter-dropdowns">
+                <div class="dropdown">
+                    <button class="dropbtn">Category <span class="arrow">▼</span></button>
+                    <div class="dropdown-content">
+                        </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">Forms <span class="arrow">▼</span></button>
+                    <div class="dropdown-content">
+                        </div>
+                </div>
+                <button class="search-button">Search</button>
+            </div>
+        </div>
+        
+        <div class="resource-list-container" id="resource-list">
+            </div>
+
+        
+        
+        <div class="load-more-container">
+            <button id="load-more-btn">Load More Resources</button>
+        </div>
+    </div>
+
+    <footer>
+        <section class="footer">
+            <p>&copy; Study Bloom</p>
+        </section>
+    </footer>
+    
+    <script>
+	    	document.addEventListener('DOMContentLoaded', () => {
+	    const resourceList = document.getElementById('resource-list');
+	    const loadMoreBtn = document.getElementById('load-more-btn');
+	    const searchInput = document.getElementById('search-input');
+	
+	    const allResourcesData = [
+	        {
+	            title: "HTML",
+	            description: "HTML (HyperText Markup Language) is the foundational language for creating web pages. It uses a system of tags to define the structure and content of a web document, including text, images, links, and forms, enabling browsers to display information visually.",
+	            publishedDate: "2020-11-07",
+	            author: "Mark Lee",
+	            image: "R1.png"
+	        },
+	        {
+	            title: "JAVASCRIPT",
+	            description: "JavaScript is a high-level, interpreted programming language primarily used for creating interactive and dynamic content on websites. It enables complex features like animations, form validation, and real-time updates, running directly within web browsers and on servers (Node.js).",
+	            publishedDate: "2016-01-02",
+	            author: "Robert Tan",
+	            image: "R2.png" 
+	        },
+	        {
+	            title: "CSS",
+	            description: "CSS (Cascading Style Sheets) is a stylesheet language used to describe the presentation of a document written in HTML. It controls the visual styling of web pages, including layout, colors, fonts, and responsiveness across different devices, separating content from design.",
+	            publishedDate: "2019-03-03",
+	            author: "Andrew Yu",
+	            image: "R3.png" 
+	        },
+
+	        {
+	            title: "PYTHON",
+	            description: "Python is a high-level, general-purpose programming language known for its simplicity and readability. It's widely used in web development, data science, artificial intelligence, automation, and scripting, boasting a vast ecosystem of libraries and frameworks for various applications.",
+	            publishedDate: "2020-09-19",
+	            author: "William Tang",
+	            image: "R4.png"
+	        },
+	        {
+	            title: "C++",
+	            description: "C++ is a powerful, compiled, general-purpose programming language that supports object-oriented, generic, and procedural programming. It's highly efficient and used for system programming, game development, embedded systems, and high-performance computing, offering fine-grained control over hardware.",
+	            publishedDate: "2024-02-10",
+	            author: "Mark Andrew",
+	            image: "R5.png"
+	        },
+	        {
+	            title: "SQL",
+	            description: "SQL (Structured Query Language) is a standard language for managing and manipulating relational databases. It allows users to query, insert, update, and delete data, as well as define and control database access, making it essential for data management in applications.",
+	            publishedDate: "2023-04-30",
+	            author: "Ali Muhammad",
+	            image: "R6.png"
+	        },
+	        {
+	            title: "MATH",
+	            description: "Mathematics is the abstract science of number, quantity, and space. It's fundamental to understanding the universe, providing logical frameworks and tools for problem-solving across all scientific, engineering, and technological disciplines, from calculating trajectories to designing algorithms.",
+	            publishedDate: "2021-07-11",
+	            author: "Alif Iskandar",
+	            image: "R7.png" 
+	        },
+	        {
+	            title: "FINANCE",
+	            description: "Finance is the broad field concerning the management of money and investments. It involves concepts of budgeting, saving, lending, borrowing, and forecasting, impacting individuals, businesses, and governments in decisions related to capital allocation, risk management, and wealth creation.",
+	            publishedDate: "2009-06-14",
+	            author: "Connor Mcgregor",
+	            image: "R8.png" 
+	        }
+	    ];
+	
+	    let resourcesLoaded = 0; // Keep track of how many resources have been loaded
+	
+	    // Function to create a new resource item HTML element
+	    function createResourceItem(resource) { // Now takes a single 'resource' object
+	        const resourceItem = document.createElement('div');
+	        resourceItem.className = 'resource-item';
+	
+	        resourceItem.innerHTML = `
+	            <div class="resource-image">
+	                <img src="${resource.image}" alt="${resource.title}">
+	            </div>
+	            <div class="resource-details">
+	                <h3 class="resource-title">${resource.title}</h3>
+	                <p class="resource-description">Description: ${resource.description} (published on ${resource.publishedDate}, by ${resource.author})</p>
+	                <button class="download-button">Download</button>
+	            </div>
+	        `;
+	        return resourceItem;
+	    }
+	
+	    // Function to add a specified number of new resource items from the data array
+	    function addMoreResources(count) {
+	        const endIndex = Math.min(resourcesLoaded + count, allResourcesData.length);
+	        for (let i = resourcesLoaded; i < endIndex; i++) {
+	            const newResource = createResourceItem(allResourcesData[i]);
+	            resourceList.appendChild(newResource);
+	        }
+	        resourcesLoaded = endIndex; // Update the count of loaded resources
+	
+	        // Hide load more button if all resources are loaded
+	        if (resourcesLoaded >= allResourcesData.length) {
+	            loadMoreBtn.style.display = 'none';
+	        } else {
+	            loadMoreBtn.style.display = 'block'; // Ensure it's visible if more are available
+	        }
+	    }
+	
+	    loadMoreBtn.addEventListener('click', () => {
+	        addMoreResources(5); // Add 5 more resources when clicked
+	        if (resourceList.lastElementChild) {
+	            resourceList.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+	        }
+	    });
+	
+	    addMoreResources(3); // Adds the first 3 resources on initial page load
+	
+	    const dropdownButtons = document.querySelectorAll('.filter-dropdowns .dropbtn, .nav-links .dropdown > a');
+	
+	    dropdownButtons.forEach(button => {
+	        button.addEventListener('click', function(event) {
+	            if (this.closest('.nav-links')) {
+	                event.preventDefault();
+	            }
+	            const dropdownContent = this.nextElementSibling;
+	            if (dropdownContent && dropdownContent.classList) {
+	                dropdownContent.classList.toggle('show');
+	            }
+	            document.querySelectorAll('.dropdown-content.show').forEach(openDropdown => {
+	                if (openDropdown !== dropdownContent) {
+	                    openDropdown.classList.remove('show');
+	                }
+	            });
+	        });
+	    });
+	
+	    window.addEventListener('click', function(event) {
+	        if (!event.target.closest('.dropdown')) {
+	            document.querySelectorAll('.dropdown-content.show').forEach(openDropdown => {
+	                openDropdown.classList.remove('show');
+	            });
+	        }
+	    });
+	
+	    searchInput.addEventListener('input', () => {
+	        const searchTerm = searchInput.value.toLowerCase();
+	        const items = resourceList.getElementsByClassName('resource-item');
+	        for (let i = 0; i < items.length; i++) {
+	            const title = items[i].querySelector('.resource-title').textContent.toLowerCase();
+	            const description = items[i].querySelector('.resource-description').textContent.toLowerCase();
+	            if (title.includes(searchTerm) || description.includes(searchTerm)) {
+	                items[i].style.display = 'flex';
+	            } else {
+	                items[i].style.display = 'none';
+	            }
+	        }
+	    });
+	
+	    const categoriesData = [
+	        { name: 'Web Design', value: 'cat-a' },
+	        { name: 'Low Level Coding', value: 'cat-b' },
+	        { name: 'Figure', value: 'cat-c' }	        
+	    ];
+	
+	    const formsData = [
+	        { name: 'Ascending', value: 'form-a' },
+	        { name: 'Descending', value: 'form-b' }
+	    ];
+	
+	    function populateDropdown(dropdownContentElement, dataArray) {
+	        dropdownContentElement.innerHTML = '';
+	        dataArray.forEach(item => {
+	            const anchor = document.createElement('a');
+	            anchor.href = `#${item.value}`;
+	            anchor.textContent = item.name;
+	            dropdownContentElement.appendChild(anchor);
+	        });
+	    }
+	
+	    const categoryDropdownContent = document.querySelector('.filter-dropdowns .dropdown:nth-child(1) .dropdown-content');
+	    const formsDropdownContent = document.querySelector('.filter-dropdowns .dropdown:nth-child(2) .dropdown-content');
+	
+	    if (categoryDropdownContent) {
+	        populateDropdown(categoryDropdownContent, categoriesData);
+	    }
+	    if (formsDropdownContent) {
+	        populateDropdown(formsDropdownContent, formsData);
+	    }
+	
+	    // --- Download Button Listener ---
+	    resourceList.addEventListener('click', (event) => {
+	        if (event.target.classList.contains('download-button')) {
+	            const resourceTitle = event.target.closest('.resource-item').querySelector('.resource-title').textContent;
+	            alert(`Downloading "${resourceTitle}"...`);
+	        }
+	    });
+	});
+    
+    
+    
+    
+    
+    
+    
+    
+    </script>
+        
+    </body>
+</html>
